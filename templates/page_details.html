@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ page.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <img src="{{ page.profile_pic }}">
+    <h1>{{ page.name }}</h1>
+    <p>{{ page.description }}</p>
+    <p>Industry: {{ page.industry }}</p>
+    <p>Followers: {{ page.followers }}</p>
+    <p>Employees: {{ page.headcount }}</p>
+
+    <h2>Recent Posts</h2>
+    {% for p in posts %}
+        <div class="card">{{ p.content }}</div>
+    {% endfor %}
+
+    <h2>Employees</h2>
+    {% for e in employees %}
+        <div class="card">{{ e.name }} - {{ e.title }}</div>
+    {% endfor %}
+</div>
+</body>
+</html>
